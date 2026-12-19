@@ -39,18 +39,24 @@
     return data;
   };
 
-  const signIn = async () => unwrap(await auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.href, queryParams: { prompt: 'select_account' } } }));
-  const askSignIn = () => {
+  const params = new URLSearchParams(location.search);
+  const id = params.get('authorization_id');
+  // Google에서 돌아왔는데 로그인되지 않았어요(취소, 서버 설정 오류). 까닭은 주소의 ?나 # 뒤에 와요.
+  const signInFailed = ['error', 'code'].some((key) => params.has(key) || new URLSearchParams(location.hash.slice(1)).has(key));
+  // 앞 시도의 오류가 주소에 남지 않게 요청 번호만 붙여 돌아와요.
+  const here = `${location.origin}${location.pathname}?${new URLSearchParams({ authorization_id: id ?? '' })}`;
+  const signIn = async () => unwrap(await auth.signInWithOAuth({ provider: 'google', options: { redirectTo: here, queryParams: { prompt: 'select_account' } } }));
+  const askSignIn = (again = false) => {
     byId('details').hidden = true;
+    if (again) return show('로그인하지 못했어요', '다시 해 주세요. 계속 안 되면 야미라이프 개발자에게 알려 주세요.', [{ label: 'Google로 다시 로그인하기', run: signIn }]);
     show('야미라이프에 로그인해 주세요', '앱에서 쓰는 Google 계정으로 로그인해요.', [{ label: 'Google로 계속하기', run: signIn }]);
   };
 
   async function start() {
-    const id = new URLSearchParams(location.search).get('authorization_id');
     // 다른 사이트가 이 페이지를 겹쳐 놓고 누르게 하지 못하게 해요.
     if (id === null || window.top !== window.self) return failed();
     const { session } = unwrap(await auth.getSession());
-    if (session === null) return askSignIn();
+    if (session === null) return askSignIn(signInFailed);
 
     const request = unwrap(await auth.oauth.getAuthorizationDetails(id));
     if (!('authorization_id' in request)) return location.assign(request.redirect_url); // 앞서 동의했어요.
