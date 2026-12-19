@@ -68,7 +68,7 @@
     byId('host').textContent = back.host;
     byId('details').hidden = false;
     const finish = (method) => async () => location.assign(unwrap(await auth.oauth[method](id, { skipBrowserRedirect: true })).redirect_url);
-    show('Claude와 연결할까요?', '연결하면 Claude가 내 계정으로 스페이스의 기록을 읽고 쓸 수 있어요. 지금 있는 기능은 냉장고 보기예요. 본 내용은 Claude 대화로 전해져요.', [
+    show('Claude와 연결할까요?', '연결하면 Claude가 내 계정으로 스페이스의 기록을 읽고 쓸 수 있어요. 지금 있는 기능은 냉장고와 살 것을 보고 적는 것이에요. 본 내용은 Claude 대화로 전해져요.', [
       { label: '연결하기', run: finish('approveAuthorization') },
       { label: '연결하지 않기', quiet: true, run: finish('denyAuthorization') },
       {
