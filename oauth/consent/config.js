@@ -1,0 +1,1 @@
+window.YUMMY_CONFIG = {"supabaseUrl":"https://cpbuhjwbkrjyvjjkfaxg.supabase.co","anonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNwYnVoandia3JqeXZqamtmYXhnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2NzQ2NDksImV4cCI6MjExMzI1MDY0OX0._CWylctCyRAF35_mkPGzvv1YBneS7dJXWVnVghHnRtg"};
